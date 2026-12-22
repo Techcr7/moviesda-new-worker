@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909"><title>Moviesda Admin</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="theme.css"><script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script></head>
+<body><header class="topbar"><a class="brand" href="./">MOVIES<span>DA</span></a><nav><a href="./">View website</a></nav></header><main class="wrap admin-wrap">
+<section id="loginPanel" class="panel narrow"><p class="eyebrow">PRIVATE AREA</p><h1>Admin login</h1><p class="muted">Sign in with your authorised admin account.</p><form id="loginForm"><label>Email<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button class="button" type="submit">Sign in</button><p id="loginError" class="error"></p></form></section>
+<section id="dashboard" hidden><div class="dash-head"><div><p class="eyebrow">CONTENT MANAGEMENT</p><h1>Moviesda dashboard</h1><p class="muted">Add movie title, poster, multiple categories and publication date.</p><p id="postCount" class="admin-post-count" aria-live="polite">Total movies: loading…</p></div><button id="logout" class="button secondary">Sign out</button></div>
+<div class="admin-layout"><section class="panel"><h2 id="formTitle">Add a movie</h2>
+<div class="content-type-switch" role="group" aria-label="Content type">
+<button type="button" class="button type-tab active" data-content-type="movie">🎬 Single Movie</button>
+<button type="button" class="button secondary type-tab" data-content-type="series">📺 Web Series</button>
+</div>
+<input id="contentType" type="hidden" value="movie"><form id="postForm"><input id="postId" type="hidden"><input id="postSlug" type="hidden"><input id="movieInfoJson" type="hidden" value="{}">
+<div class="auto-fetch-panel"><label for="autoMovieData"><strong>Automatic movie data fetch</strong></label><p class="muted">Paste movie information once (Movie, Director, Starring, Genres, Quality, Language, Rating, Last Updated and Synopsis).</p><textarea id="autoMovieData" rows="9" spellcheck="false" placeholder="**Movie:** Ramayana (2026)
+**Director:** Nitesh Tiwari
+**Starring:** Ranbir Kapoor, Yash, Sai Pallavi
+**Genres:** Action, Adventure, Drama, Mythological
+**Quality:** HQ PreDVD
+**Language:** Tamil
+**Movie Rating:** 9.4/10
+**Last Updated:** 05 November 2026
+
+**Synopsis:** Your movie synopsis..."></textarea><div class="editor-actions"><button id="fetchMovieData" class="button small" type="button">Fetch Data & Fill Form</button><button id="clearAutoData" class="button small secondary" type="button">Clear pasted data</button></div><p id="autoFetchMessage" class="muted" aria-live="polite"></p></div>
+<label for="title"><span id="titleFieldLabel">Movie title</span><input id="title" type="text" maxlength="140" placeholder="Enter movie title" autocomplete="off" required></label>
+<div id="imdbPosterSearch" class="imdb-poster-search" aria-live="polite"><p id="imdbPosterStatus" class="muted">Type a movie title to search IMDb and automatically fetch its poster.</p><div id="imdbPosterResults" class="imdb-poster-results" hidden></div></div>
+<label for="publicationDate">Publication date<input id="publicationDate" type="date" required></label>
+<label for="posterUrl">Poster image URL<input id="posterUrl" type="url" placeholder="IMDb poster URL will appear here"></label>
+<div id="posterPreviewWrap" class="admin-poster-preview" hidden><img id="posterPreview" alt="Selected movie poster preview"><span>Selected IMDb poster</span></div>
+<fieldset class="category-picker"><legend>Categories (select one or more)</legend><div class="category-options">
+<label><input type="checkbox" name="categories" value="Action"> Action</label>
+<label><input type="checkbox" name="categories" value="Comedy"> Comedy</label>
+<label><input type="checkbox" name="categories" value="Drama"> Drama</label>
+<label><input type="checkbox" name="categories" value="Romantic"> Romantic</label>
+<label><input type="checkbox" name="categories" value="Thriller"> Thriller</label>
+<label><input type="checkbox" name="categories" value="Horror"> Horror</label>
+<label><input type="checkbox" name="categories" value="Crime"> Crime</label>
+<label><input type="checkbox" name="categories" value="Adventure"> Adventure</label>
+<label><input type="checkbox" name="categories" value="Fantasy"> Fantasy</label>
+<label><input type="checkbox" name="categories" value="Mystery"> Mystery</label>
+<label><input type="checkbox" name="categories" value="Documentary"> Documentary</label>
+</div></fieldset>
+<section id="seriesEpisodes" class="series-episode-editor" hidden>
+<div class="row"><div><h3>Web series episodes</h3><p class="muted">Add one player URL or iframe embed code for each episode. The series poster and information are shared.</p></div><button id="addEpisode" type="button" class="button">+ Add episode</button></div>
+<div id="episodeRows"></div>
+</section>
+<div id="descriptionEditorWrap"><label for="description">Movie description / HTML (optional)</label><textarea id="description" class="html-editor" rows="12" spellcheck="false" placeholder="Paste a player URL here (for example: https://play.onestream.today/stream/page/104046) or enter your movie description / HTML…"></textarea>
+<p class="muted">Tip: Paste only the video player URL. Save Movie automatically converts it into a fullscreen responsive player. You can also paste normal HTML.</p><div class="editor-actions"><button id="insertPlayerCode" class="button small secondary" type="button">Insert Fullscreen Player Code</button><button id="previewHtml" class="button small secondary" type="button">Preview description</button></div><div id="htmlPreviewWrap" class="html-preview-wrap" hidden><div class="preview-title">Preview</div><iframe id="htmlPreview" title="Description preview" sandbox="allow-same-origin"></iframe></div></div>
+<label class="check"><input id="published" type="checkbox" checked> Publish immediately</label><div class="row"><button class="button" type="submit">Save content</button><button id="resetForm" class="button secondary" type="button">Clear</button></div><p id="formMessage" class="muted" aria-live="polite"></p></form></section>
+<section class="panel"><div class="section-head"><h2>All movies</h2><button id="refresh" class="button small secondary">Refresh</button></div><label class="admin-search-label" for="movieSearch">Search movies</label><input id="movieSearch" class="admin-movie-search" type="search" placeholder="Search by movie title…" autocomplete="off"><div class="cms-tools panel-subtle">
+<div class="cms-tools-head"><div><strong>Excel content manager</strong><small>One workbook · one sheet · stored privately in Supabase Storage</small></div><span id="workbookStatus" class="sync-status">Workbook status: checking…</span></div>
+<div class="cms-tool-buttons"><button id="exportExcel" class="button secondary" type="button">Export Excel</button><button id="importExcel" class="button secondary" type="button">Import Excel</button><button id="downloadWorkbook" class="button secondary" type="button">Download saved workbook</button><button id="syncWorkbook" class="button" type="button">Sync workbook now</button><input id="excelFile" type="file" accept=".xlsx,.xls,.csv" hidden></div>
+<p class="muted cms-help">Edit the downloaded workbook and import it to update movies in bulk. Keep the column headers unchanged. Rows are matched by slug; IDs are preserved when included.</p>
+</div>
+<div class="bulk-toolbar"><label class="check"><input id="selectAllMovies" type="checkbox"> Select all visible</label><span id="selectedCount">0 selected</span><button id="bulkPublish" class="button small secondary" type="button" disabled>Publish selected</button><button id="bulkDraft" class="button small secondary" type="button" disabled>Unpublish selected</button><button id="bulkDelete" class="button small danger" type="button" disabled>Delete selected</button></div>
+<div id="adminPosts">Loading…</div><div id="adminPagination" class="admin-pagination" hidden></div></section></div>
+<section class="panel admin-reports-panel"><div class="section-head"><div><h2>Player reports</h2><p class="muted">Blank-screen reports submitted by visitors.</p></div><button id="refreshReports" class="button small secondary" type="button">Refresh reports</button></div><p id="reportStatus" class="muted" aria-live="polite">Loading reports…</p><div id="playerReports"></div></section>
+</section></main><script type="module" src="admin.js"></script></body></html>

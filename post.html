@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090909"><link rel="preconnect" href="https://lupnthdkgutpqjsqbgar.supabase.co" crossorigin><link rel="preconnect" href="https://esm.sh" crossorigin><link rel="dns-prefetch" href="//lupnthdkgutpqjsqbgar.supabase.co"><link rel="dns-prefetch" href="//esm.sh"><title>Movie — Moviesda</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="theme.css"><style id="moviesda-content-protection">
+/* Casual copying deterrents on public pages; form controls remain usable. */
+html, body, body * {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none;
+}
+input, textarea, select, [contenteditable="true"], [data-allow-copy] {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default;
+}
+img, picture, video {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+</style></head><body><header class="site-header"><div class="header-inner"><a class="brand" href="./">MOVIES<span>DA</span></a><button class="menu-toggle" id="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false" aria-label="Open navigation menu">☰</button><nav class="main-nav" id="main-navigation"><a href="./">HOME</a><a href="./#latest" data-category="Action">ACTION</a><a href="./#latest" data-category="Comedy">COMEDY</a><a href="./#latest" data-category="Drama">DRAMA</a><a href="./#latest" data-category="Romantic">ROMANTIC</a><a href="./#latest" data-category="Thriller">THRILLER</a><a href="./#latest" data-category="Horror">HORROR</a><a href="./#latest" data-category="Crime">CRIME</a><a href="./#latest" data-category="Adventure">ADVENTURE</a><a href="./#latest" data-category="Fantasy">FANTASY</a><a href="./#latest" data-category="Mystery">MYSTERY</a><a href="./#latest" data-category="Documentary">DOCUMENTARY</a></nav><div class="md-search-wrap"><button class="md-tool-btn md-nav-watchlist" id="md-watchlist-toggle" type="button" aria-expanded="false">♡ WATCHLIST</button><form class="search-form" id="md-search-form"><input id="md-search-input" aria-label="Search movies" autocomplete="off" placeholder="Search all movies…" type="search"><button aria-label="Search" type="submit">⌕</button></form><div class="md-suggestions" id="md-suggestions" role="listbox" aria-label="Search suggestions"></div></div></div></header><section class="md-shelf" id="md-watchlist-shelf"><h2>♥ My Watchlist</h2><div class="md-shelf-grid" id="md-watchlist-grid"></div></section><main class="page-wrap"><article class="post-page" id="post" hidden></article><div id="status" class="status">Loading movie…</div></main><script>const menu=document.getElementById("menu-toggle"),nav=document.getElementById("main-navigation");if(menu&&nav){menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open))});nav.addEventListener("click",e=>{const a=e.target.closest("a[data-category]");if(a){e.preventDefault();location.href="./#category="+encodeURIComponent(a.dataset.category)}if(e.target.closest("a")){nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}})}</script><script type="module" src="post.js"></script><script defer src="content-protection.js"></script></body></html>
